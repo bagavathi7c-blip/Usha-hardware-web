@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usha Hardware - Master Inventory Catalogue</title>
+    <style>
+        /* --- Base Reset & Core Layout Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+            padding: 30px 15px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Catalogue Header Block --- */
+        .catalogue-header {
+            background-color: #111827;
+            color: #ffffff;
+            padding: 30px;
+            border-bottom: 5px solid #ff4500;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .catalogue-header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ff4500;
+        }
+
+        .catalogue-header p {
+            font-size: 1rem;
+            color: #9ca3af;
+            margin-top: 5px;
+        }
+
+        /* --- Business Details Box --- */
+        .business-info {
+            background: #ffffff;
+            border-left: 5px solid #ff4500;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .info-block p {
+            font-size: 0.95rem;
+            margin: 6px 0;
+            color: #4b5563;
+        }
+
+        .info-block strong {
+            color: #111827;
+        }
+
+        /* --- Section Controls --- */
+        .page-break-title {
+            background-color: #374151;
+            color: #ffffff;
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin: 50px 0 20px 0;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #111827;
+            text-transform: uppercase;
+            margin: 30px 0 15px 0;
+            padding-left: 12px;
+            border-left: 5px solid #ff4500;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Data Tables Layout --- */
+        .table-responsive {
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .item-table thead {
+            background-color: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .item-table th {
+            padding: 12px 16px;
+            font-weight: 700;
+            color: #374151;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .item-table tbody tr {
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.15s ease;
+        }
+
+        .item-table tbody tr:hover {
+            background-color: #fdf2e9;
+        }
+
+        .item-table td {
+            padding: 12px 16px;
+            color: #4b5563;
+        }
+
+        /* --- Column Width Adjustments & Formatting --- */
+        .col-code { width: 20%; font-family: monospace; font-weight: 600; color: #111827; }
+        .col-desc { width: 60%; }
+        .col-file { width: 20%; font-family: monospace; font-size: 0.75rem; color: #9ca3af; text-align: right; }
+
+        /* --- Promotional Footer / Call to Action --- */
+        .promo-banner {
+            background-color: #ff4500;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-radius: 6px;
+            margin-top: 50px;
+            box-shadow: 0 4px 6px -1px rgba(255, 69, 0, 0.2);
+        }
+
+        .price-footer-notice {
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .business-info { flex-direction: column; gap: 10px; }
+        }
+
+        @media (max-width: 640px) {
+            .col-file { display: none; }
+            .item-table th:last-child, .item-table td:last-child { display: none; }
+            .item-table th, .item-table td { padding: 10px 8px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <header class="catalogue-header">
+            <h1>Usha Hardware</h1>
+            <p>Complete Master Product Inventory Catalogue</p>
+        </header>
+
+        <!-- Business Details Section -->
+        <div class="business-info">
+            <div class="info-block">
+                <p><strong>Address:</strong> 32 Station Road, Hunupitiya, Hendala, Wattala</p>
+                <p><strong>Phone No:</strong> 0771395326 / 0777369050</p>
+            </div>
+            <div class="info-block">
+                <p><strong>Opening Hours:</strong></p>
+                <p>Monday - Saturday: 8:00 AM - 8:00 PM</p>
+                <p>Sunday & Poya Days: 9:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+
+
+        <!-- ================= PAGE 1 ITEMS ================= -->
+        <div class="page-break-title">Catalogue Section 01</div>
+
+        <h2 class="section-title">PVC Pipes & Fittings</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">100-0012</td><td class="col-desc">PVC Pipe 20mm (1/2") Class 1000 - 4m</td><td class="col-file">page1_pvc.jpg</td></tr>
+                    <tr><td class="col-code">100-0014</td><td class="col-desc">PVC Pipe 25mm (3/4") Class 1000 - 4m</td><td class="col-file">page1_pvc.jpg</td></tr>
+                    <tr><td class="col-code">100-0016</td><td class="col-desc">PVC Pipe 32mm (1") Class 1000 - 4m</td><td class="col-file">page1_pvc.jpg</td></tr>
+                    <tr><td class="col-code">100-0102</td><td class="col-desc">PVC Socket 20mm (1/2") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0104</td><td class="col-desc">PVC Socket 25mm (3/4") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0106</td><td class="col-desc">PVC Socket 32mm (1") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0152</td><td class="col-desc">PVC Elbow 90 Degree 20mm (1/2") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0154</td><td class="col-desc">PVC Elbow 90 Degree 25mm (3/4") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0156</td><td class="col-desc">PVC Elbow 90 Degree 32mm (1") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0202</td><td class="col-desc">PVC Equal Tee 20mm (1/2") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0204</td><td class="col-desc">PVC Equal Tee 25mm (3/4") Plain</td><td class="col-file">page1_fittings.jpg</td></tr>
+                    <tr><td class="col-code">100-0312</td><td class="col-desc">PVC Solvent Cement 100g Tube</td><td class="col-file">page1_glue.jpg</td></tr>
+                    <tr><td class="col-code">100-0314</td><td class="col-desc">PVC Solvent Cement 250g Can</td><td class="col-file">page1_glue.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">GI Pipes & Iron Fittings</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">101-0022</td><td class="col-desc">GI Pipe 1/2" Light Duty - 6m</td><td class="col-file">page1_gi.jpg</td></tr>
+                    <tr><td class="col-code">101-0024</td><td class="col-desc">GI Pipe 3/4" Light Duty - 6m</td><td class="col-file">page1_gi.jpg</td></tr>
+                    <tr><td class="col-code">101-0026</td><td class="col-desc">GI Pipe 1" Light Duty - 6m</td><td class="col-file">page1_gi.jpg</td></tr>
+                    <tr><td class="col-code">101-0502</td><td class="col-desc">GI Elbow 1/2" Female Threaded</td><td class="col-file">page1_gifit.jpg</td></tr>
+                    <tr><td class="col-code">101-0504</td><td class="col-desc">GI Elbow 3/4" Female Threaded</td><td class="col-file">page1_gifit.jpg</td></tr>
+                    <tr><td class="col-code">101-0602</td><td class="col-desc">GI Equal Tee 1/2" Threaded</td><td class="col-file">page1_gifit.jpg</td></tr>
+                    <tr><td class="col-code">101-0702</td><td class="col-desc">GI Nipple 1/2" Barrel Type</td><td class="col-file">page1_gifit.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <!-- ================= PAGE 2 ITEMS ================= -->
+        <div class="page-break-title">Catalogue Section 02</div>
+
+        <h2 class="section-title">Hand Tools & Fasteners</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">201-0051</td><td class="col-desc">Claw Hammer 16oz Fiberglass Handle</td><td class="col-file">page2_tools.jpg</td></tr>
+                    <tr><td class="col-code">201-0122</td><td class="col-desc">Combination Pliers 8" Heavy Duty</td><td class="col-file">page2_tools.jpg</td></tr>
+                    <tr><td class="col-code">201-0155</td><td class="col-desc">Adjustable Wrench 10" Carbon Steel</td><td class="col-file">page2_tools.jpg</td></tr>
+                    <tr><td class="col-code">201-0302</td><td class="col-desc">Hacksaw Frame 12" Adjustable Professional</td><td class="col-file">page2_tools.jpg</td></tr>
+                    <tr><td class="col-code">201-0315</td><td class="col-desc">Hacksaw Blade 12" x 24TPI Carbon Steel</td><td class="col-file">page2_blades.jpg</td></tr>
+                    <tr><td class="col-code">205-1020</td><td class="col-desc">Wire Nails 1" Premium Gauge (1kg Box)</td><td class="col-file">page2_nails.jpg</td></tr>
+                    <tr><td class="col-code">205-1040</td><td class="col-desc">Wire Nails 2" Premium Gauge (1kg Box)</td><td class="col-file">page2_nails.jpg</td></tr>
+                    <tr><td class="col-code">205-1060</td><td class="col-desc">Wire Nails 3" Premium Gauge (1kg Box)</td><td class="col-file">page2_nails.jpg</td></tr>
+                    <tr><td class="col-code">208-4505</td><td class="col-desc">Rawl Plugs No.6 Plastic (Pack of 100)</td><td class="col-file">page2_wall.jpg</td></tr>
+                    <tr><td class="col-code">208-4507</td><td class="col-desc">Rawl Plugs No.8 Plastic (Pack of 100)</td><td class="col-file">page2_wall.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Paints & Brushes</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">301-1002</td><td class="col-desc">Paint Brush 1" Synthetic Bristle</td><td class="col-file">page2_brushes.jpg</td></tr>
+                    <tr><td class="col-code">301-1004</td><td class="col-desc">Paint Brush 2" Synthetic Bristle</td><td class="col-file">page2_brushes.jpg</td></tr>
+                    <tr><td class="col-code">301-1006</td><td class="col-desc">Paint Brush 3" Synthetic Bristle</td><td class="col-file">page2_brushes.jpg</td></tr>
+                    <tr><td class="col-code">305-2501</td><td class="col-desc">Wall Filler White Acrylic Interior 4L</td><td class="col-file">page2_paint.jpg</td></tr>
+                    <tr><td class="col-code">305-3010</td><td class="col-desc">Emulsion Paint Brilliant White Interior 4L</td><td class="col-file">page2_paint.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <!-- ================= PAGE 3 ITEMS ================= -->
+        <div class="page-break-title">Catalogue Section 03</div>
+        
+        <h2 class="section-title">LED Battens & Tube Lights</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">102-3001</td><td class="col-desc">Eco LED Batten Light 09W 2ft 3000K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3002</td><td class="col-desc">Eco LED Batten Light 09W 2ft 6500K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3003</td><td class="col-desc">Eco LED Batten Light 18W 4ft 3000K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3004</td><td class="col-desc">Eco LED Batten Light 18W 4ft 6500K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3007</td><td class="col-desc">Premium High-Lumen LED Batten 36W 4ft 3000K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3008</td><td class="col-desc">Premium High-Lumen LED Batten 36W 4ft 6500K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3118</td><td class="col-desc">LED T8 Tube Light Glass Shell 18W 3000K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3120</td><td class="col-desc">LED T8 Tube Light Glass Shell 18W 6500K</td><td class="col-file">54650.jpg</td></tr>
+                    <tr><td class="col-code">102-3122</td><td class="col-desc">LED T8 Tube Light Plastic Shell 22W 6500K</td><td class="col-file">54650.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Switches, Sockets & Faceplates</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">105-0011</td><td class="col-desc">1 Gang 1 Way Switch 10A White</td><td class="col-file">54710.jpg</td></tr>
+                    <tr><td class="col-code">105-0012</td><td class="col-desc">2 Gang 1 Way Switch 10A White</td><td class="col-file">54710.jpg</td></tr>
+                    <tr><td class="col-code">105-0013</td><td class="col-desc">3 Gang 1 Way Switch 10A White</td><td class="col-file">54710.jpg</td></tr>
+                    <tr><td class="col-code">105-0014</td><td class="col-desc">4 Gang 1 Way Switch 10A White</td><td class="col-file">54710.jpg</td></tr>
+                    <tr><td class="col-code">105-0021</td><td class="col-desc">1 Gang 2 Way Switch 10A White</td><td class="col-file">54710.jpg</td></tr>
+                    <tr><td class="col-code">105-0032</td><td class="col-desc">20A Double Pole Switch with Neon (AC)</td><td class="col-file">54710.jpg</td></tr>
+                    <tr><td class="col-code">105-0102</td><td class="col-desc">5A Unswitched Round Pin Socket Outlet</td><td class="col-file">54712.jpg</td></tr>
+                    <tr><td class="col-code">105-0105</td><td class="col-desc">13A Switched Socket Outlet with Neon</td><td class="col-file">54712.jpg</td></tr>
+                    <tr><td class="col-code">105-0106</td><td class="col-desc">13A Twin Switched Socket Outlet with Neon</td><td class="col-file">54712.jpg</td></tr>
+                    <tr><td class="col-code">105-0108</td><td class="col-desc">15A Switched Round Pin Socket Outlet</td><td class="col-file">54712.jpg</td></tr>
+                    <tr><td class="col-code">105-0201</td><td class="col-desc">Bell Push Flush Type Switch 10A</td><td class="col-file">54715.jpg</td></tr>
+                    <tr><td class="col-code">105-0222</td><td class="col-desc">RJ11 Single Telephone Jack Outlet</td><td class="col-file">54715.jpg</td></tr>
+                    <tr><td class="col-code">105-0235</td><td class="col-desc">TV Coaxial Antenna Socket Outlet</td><td class="col-file">54715.jpg</td></tr>
+                    <tr><td class="col-code">105-0250</td><td class="col-desc">Fan Speed Controller Rotational Type</td><td class="col-file">54715.jpg</td></tr>
+                    <tr><td class="col-code">105-0301</td><td class="col-desc">1 Gang Blank Cover Plate White</td><td class="col-file">54715.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Electrical Conduits & Accessories</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">108-0501</td><td class="col-desc">PVC Conduit Pipe 20mm x 10ft (White)</td><td class="col-file">54802.jpg</td></tr>
+                    <tr><td class="col-code">108-0502</td><td class="col-desc">PVC Conduit Pipe 25mm x 10ft (White)</td><td class="col-file">54802.jpg</td></tr>
+                    <tr><td class="col-code">108-0611</td><td class="col-desc">PVC Conduit Coupler 20mm Slip-on</td><td class="col-file">54802.jpg</td></tr>
+                    <tr><td class="col-code">108-0612</td><td class="col-desc">PVC Conduit Coupler 25mm Slip-on</td><td class="col-file">54802.jpg</td></tr>
+                    <tr><td class="col-code">108-0721</td><td class="col-desc">PVC Normal Bend 20mm Heavy Duty</td><td class="col-file">54805.jpg</td></tr>
+                    <tr><td class="col-code">108-0722</td><td class="col-desc">PVC Normal Bend 25mm Heavy Duty</td><td class="col-file">54805.jpg</td></tr>
+                    <tr><td class="col-code">108-0851</td><td class="col-desc">PVC Circular Junction Box 1 Way 20mm</td><td class="col-file">54805.jpg</td></tr>
+                    <tr><td class="col-code">108-0852</td><td class="col-desc">PVC Circular Junction Box 2 Way 20mm</td><td class="col-file">54805.jpg</td></tr>
+                    <tr><td class="col-code">108-0901</td><td class="col-desc">PVC Box Flush Type Sunken 3x3</td><td class="col-file">54805.jpg</td></tr>
+                    <tr><td class="col-code">108-0902</td><td class="col-desc">PVC Box Surface Type Patress 3x3</td><td class="col-file">54805.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Main Switchgear & Distribution Boards</h2>
+        <div class="table-responsive">
+            <table class="item-table">
+                <thead>
+                    <tr>
+                        <th class="col-code">Item Code</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-file">Source File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="col-code">110-1011</td><td class="col-desc">MCB Single Pole 06A 6kA Curve C</td><td class="col-file">54820.jpg</td></tr>
+                    <tr><td class="col-code">110-1012</td><td class="col-desc">MCB Single Pole 10A 6kA Curve C</td><td class="col-file">54820.jpg</td></tr>
+                    <tr><td class="col-code">110-1014</td><td class="col-desc">MCB Single Pole 16A 6kA Curve C</td><td class="col-file">54820.jpg</td></tr>
+                    <tr><td class="col-code">110-1015</td><td class="col-desc">MCB Single Pole 20A 6kA Curve C</td><td class="col-file">54820.jpg</td></tr>
+                    <tr><td class="col-code">110-1016</td><td class="col-desc">MCB Single Pole 32A 6kA Curve C</td><td class="col-file">54820.jpg</td></tr>
+                    <tr><td class="col-code">110-1017</td><td class="col-desc">MCB Single Pole 40A 6kA Curve C</td><td class="col-file">54820.jpg</td></tr>
+                    <tr><td class="col-code">110-2025</td><td class="col-desc">RCD 2 Pole 40A 30mA Trip Unit</td><td class="col-file">54825.jpg</td></tr>
+                    <tr><td class="col-code">110-2026</td><td class="col-desc">RCD 2 Pole 63A 30mA Trip Unit</td><td class="col-file">54825.jpg</td></tr>
+                    <tr><td class="col-code">110-3001</td><td class="col-desc">Main Isolator Switch 2 Pole 63A</td><td class="col-file">54825.jpg</td></tr>
+                    <tr><td class="col-code">112-4004</td><td class="col-desc">PVC Enclosure MCB Distribution Board 4-Way</td><td class="col-file">54830.jpg</td></tr>
+                    <tr><td class="col-code">112-4008</td><td class="col-desc">PVC Enclosure MCB Distribution Board 8-Way</td><td class="col-file">54830.jpg</td></tr>
+                    <tr><td class="col-code">112-4012</td><td class="col-desc">PVC Enclosure MCB Distribution Board 12-Way</td><td class="col-file">54830.jpg</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Call to Action Banner -->
+        <div class="promo-banner">
+            At last we have more items feel free to buy
+        </div>
+
+        <footer class="price-footer-notice">
+            *Thank you for supporting Usha Hardware. All master inventory profiles sync directly with official branch tracking metrics.
+        </footer>
+
+    </div>
+
+</body>
+</html>
